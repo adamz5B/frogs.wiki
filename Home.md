@@ -33,6 +33,7 @@ Run `frogs help` any time for the current command list and project status.
 ## Wiki pages
 
 - **[Features](Features)** — what frogs actually does today, feature by feature.
+- **[Filling In Generated Files](Filling-In-Generated-Files)** — a walkthrough of what `frogs generate` creates and how to turn a fresh stub into a working endpoint, step by step.
 - **[Building](Building)** — compiling with specific SQL drivers, and building a standalone (no-`VCRUNTIME140.dll`) binary.
 - **[Project Layout](Project-Layout)** — the source tree, module by module.
 - **[Roadmap Status](Roadmap-Status)** — phase-by-phase build status against the original design.
