@@ -32,12 +32,36 @@ Run `frogs help` any time for the current command list and project status.
 
 ## Wiki pages
 
+### About this project
+
 - **[Features](Features)** — what frogs actually does today, feature by feature.
-- **[Filling In Generated Files](Filling-In-Generated-Files)** — a walkthrough of what `frogs generate` creates and how to turn a fresh stub into a working endpoint, step by step.
 - **[Building](Building)** — compiling with specific SQL drivers, and building a standalone (no-`VCRUNTIME140.dll`) binary.
 - **[Project Layout](Project-Layout)** — the source tree, module by module.
 - **[Roadmap Status](Roadmap-Status)** — phase-by-phase build status against the original design.
 - **[Testing](Testing)** — how this project verifies its own features, and how `frogs test` lets a project built *with* frogs do the same.
+
+### Building a project with frogs
+
+- **[Filling In Generated Files](Filling-In-Generated-Files)** — start here: a walkthrough of what `frogs generate` creates and how to turn a fresh stub into a working endpoint, step by step.
+
+**Editable config files — full reference for each:**
+- [Endpoint Mapping Files](Endpoint-Mapping-Files) — `sources` + `response`, the core mapping format
+- [SQL Source Scripts](SQL-Source-Scripts)
+- [HTTP Source Files](HTTP-Source-Files)
+- [connections.json](Connections-Json)
+- [server.json](Server-Json)
+- [Error Registry](Error-Registry) (`config/errors/`)
+- [services.json](Services-Json)
+- [Security Files](Security-Files) (`schemes.json` + verifiers)
+- [Test Files](Test-Files) (`*.test.json`)
+- [webserve.json](Webserve-Json)
+
+**Generated files — explanation only, never hand-edit these:**
+- [.reference.json Files](Reference-Files)
+- [Generated Components](Generated-Components) (`datasources/components/`)
+- [\_backups/](Backups)
+- [Orphaned (\_-prefixed) Files](Orphaned-Files)
+- [The Discovered-Errors File](Discovered-Errors-File)
 
 ## License
 

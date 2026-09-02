@@ -2,6 +2,8 @@
 
 `frogs generate` scaffolds files from your `openapi.yaml` — but it deliberately can't write the parts that require real knowledge only you have: which database holds the data, which query answers a given endpoint, which fields map to which columns. This page walks through what's actually generated and how to fill each piece in, using a real example.
 
+This is the beginner-friendly walkthrough. For the complete field-by-field reference of every config file — data types, limitations, exactly how source mappings resolve — see the **Config file reference** section in the sidebar, starting with [Endpoint Mapping Files](Endpoint-Mapping-Files).
+
 ## What `frogs generate` creates, and what it leaves for you
 
 Running it for the first time prints exactly what it wrote:
