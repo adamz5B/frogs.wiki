@@ -17,7 +17,7 @@ Loosely inspired by [RFC 7807](https://www.rfc-editor.org/rfc/rfc7807) and the S
 |---|---|---|
 | `httpStatus` | integer | The HTTP status returned when this code is the classified failure. |
 | `exposeDetail` | boolean | Whether the real underlying message is shown to the caller (`detail` field) even when `debugMode` is off. |
-| `includeExceptionName` | boolean, optional | Only meaningful for `unexpected.error` — whether the response's `name` field shows the generic `"unexpected.error"` or the real underlying exception type. Defaults to `false`. |
+| `includeExceptionName` | boolean, optional | **Currently dead — has no effect.** The response's `name` field always shows the classification code itself (e.g. `"unexpected.error"`); nothing in the response-building logic reads this flag to swap in a real exception type name. Setting it `true` or `false` changes nothing today. Defaults to `false`. |
 
 ## The response envelope
 
@@ -44,6 +44,8 @@ A source/verifier failure only ever classifies into one of these — you cannot 
 | `unexpected.error` | Everything else — always present in the merged registry even with an empty `config/errors/` directory; this is the true catch-all fallback. |
 
 There is no `validation.missing_parameter`/`validation.invalid_type` in practice — those were planned alongside request validation, which isn't wired into request handling (see [Server Config](Server-Json)).
+
+**`datasource.sql.constraint_violation` is another one to watch for**: `frogs generate` scaffolds it into every fresh `core.json` (`{ "httpStatus": 409, "exposeDetail": true }`), but nothing in the actual classifier ever produces it — a real constraint violation classifies as the same `datasource.sql.query_failed` as any other bad query. It's scaffolded but unreachable; don't expect a `409` from a unique-key violation unless you add classification logic yourself.
 
 ## Conflict rule
 

@@ -37,7 +37,7 @@ Independently toggleable; none imply a deployment "mode."
 |---|---|---|
 | `metrics` | `true` | Registers `/metrics` (Prometheus text format — request counts by status code, a latency histogram). |
 | `readyzCheck` | `true` | Registers `/readyz`, which pings every configured SQL connection and reports unready if any can't be reached. |
-| `requestCorrelation` | `true` | Every request gets an `X-Request-Id` (reused if the caller sent one), tagging its log lines. |
+| `requestCorrelation` | `true` | **Exists as a toggle but does nothing — it's currently always on regardless of this value.** The `X-Request-Id` correlation middleware is installed unconditionally; there's no code path anywhere that reads this flag to gate it. Every request gets an `X-Request-Id` (reused if the caller sent one) whether this is `true` or `false`. |
 | `rateLimiting` | `false` | Applies the token-bucket limiter described by `rateLimit` below. |
 | `serviceRegistry` | `false` | Reads `config/services.json` at all. Off means the file is never even loaded, regardless of whether it exists on disk. |
 | `requestValidation` | `true` | **Exists as a toggle but does nothing yet.** No request-body/parameter validation against `openapi.yaml` is wired into request handling — this flag is reserved for a not-yet-built feature. |

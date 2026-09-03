@@ -64,7 +64,9 @@ where `insert_car` is a Postgres function doing the real `INSERT ... RETURNING` 
 
 ## Array-typed parameters
 
-A parameter declared `"type": "array"` in the endpoint file's `parameters` list is bound to the script as a single value — a JSON-encoded string of the array's contents — and it's entirely up to the script to do something with it (`json_array_elements(...)` in Postgres, a loop inside a stored procedure, whatever fits). Frogs doesn't interpret the array's contents or do any fan-out/looping on your behalf — the mapping layer's job stops at handing the script one bound value.
+**On the SQL side, `"type": "array"` in the endpoint file's `parameters` list has no effect at all.** Every parameter is bound the same way regardless of that flag: if the resolved value is a JSON array/object (e.g. from `body.*`), it's JSON-encoded as a single string value and handed to the script as-is — `"type": "array"` doesn't change this, and omitting it doesn't either. The flag only matters on the [HTTP](HTTP-Source-Files) side, where it controls whether a `body` template receives the real array structure or a templated string. For SQL, it's purely documentary today — write it if it helps a reader, but don't rely on it changing behavior.
+
+It's entirely up to the script to do something with the JSON-encoded string (`json_array_elements(...)` in Postgres, a loop inside a stored procedure, whatever fits) — frogs doesn't interpret the array's contents or do any fan-out/looping on your behalf; the mapping layer's job stops at handing the script one bound value.
 
 ## Multi-source write coordination
 
