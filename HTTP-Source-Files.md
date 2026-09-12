@@ -61,11 +61,11 @@ Four types, `"type"` field selects which:
 | `"bearer"` | `tokenEnv` | Sends `Authorization: Bearer <value of that env var>`. |
 | `"apiKey"` | `headerName`, `valueEnv` | Sends a header named `headerName` with the value of `valueEnv`. |
 | `"basic"` | `userEnv`, `passwordEnv` | Standard HTTP Basic auth using those two env vars. |
-| `"forward"` | `header` | **Parses, but is not executable.** Every request using it fails. See below. |
+| `"forward"` | `header` | Passes the *caller's own* request header through unchanged, under the same name, to the upstream call. See below. |
 
-Every credential is referenced by **environment variable name**, never inlined — this is what keeps datasource files safe to commit. If a named env var isn't set at request time, the request fails before it's ever sent (a clear auth error, not a request sent with an empty credential).
+Every credential except `"forward"` is referenced by **environment variable name**, never inlined — this is what keeps datasource files safe to commit. If a named env var isn't set at request time, the request fails before it's ever sent (a clear auth error, not a request sent with an empty credential).
 
-`"forward"` is meant to pass the *caller's own* auth header through unchanged to the upstream call — the design intent is documented, but the actual request-time plumbing (threading the inbound request's headers down to here) was never wired up. Using it is a guaranteed failure today, not a silent no-op.
+`"forward"` is a proxy-style "call the upstream as the same caller who hit us" pattern rather than a service credential lookup — `header` names the inbound header to read (e.g. `"Authorization"`), matched case-insensitively, and it's sent to the upstream under that exact same header name. **If the caller didn't send that header at all, the request fails with a clear auth error before it's ever sent** — same posture as a missing env var for the other three auth types, not a request silently sent with no auth.
 
 ## `responsePath`
 
@@ -88,6 +88,6 @@ An HTTP source's failures classify into a small fixed set of codes (configurable
 | The upstream responded with any other non-2xx status | `datasource.http.upstream_error` |
 | The response body wasn't valid JSON | `datasource.http.upstream_error` |
 | `responsePath` didn't resolve in the real response | `datasource.http.upstream_error` |
-| An invalid `method` string, or an `auth` failure (missing env var, or `"forward"`) | `datasource.http.upstream_error` |
+| An invalid `method` string, or an `auth` failure (missing env var, or `"forward"` with no matching caller header) | `datasource.http.upstream_error` |
 
 None of this needs configuring per source — it's the same classification logic every HTTP source shares.

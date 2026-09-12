@@ -31,7 +31,7 @@ A similar, but reduced, `sql`/`http` shape compared to an ordinary endpoint [sou
 
 ### The one real difference from an ordinary source: `parameters[].from`
 
-**A verifier's parameters can only bind from `header.<name>`** — nothing else. Not `path.`, `query.`, `body.`, not `sources.*`. This is the inverse of an ordinary endpoint source (which *can't* read headers at all) — verifiers exist specifically to check something about the caller's own request headers (an API key, a bearer token), so that's the only input they get.
+**A verifier's parameters can only bind from `header.<name>`** — nothing else. Not `path.`, `query.`, `body.`, not `sources.*`. An ordinary endpoint [source](Endpoint-Mapping-Files) can *also* read `header.<name>` today, but only *in addition to* `path.`/`query.`/`body.`/`sources.*` — a verifier is the more restrictive one, limited to headers only, since it exists specifically to check something about the caller's own credentials (an API key, a bearer token).
 
 **This restriction is not enforced or validated — it fails silently, not loudly.** Nothing checks a verifier's `from` values at load time. Write `"from": "query.key"` or typo `"Header.X-Api-Key"` and the server starts up without a warning; at request time that parameter simply resolves to `null` on every single call, which then fails `validIf` (or returns zero rows) every time — permanently locking out every caller with no error pointing at the real cause. If a verifier is rejecting every request, check the `from` values first.
 

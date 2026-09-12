@@ -1,6 +1,6 @@
 # `config/errors.discovered.json` — Explanation
 
-`api/config/errors.discovered.json` — **never hand-edit.** An auto-managed scratch file, deliberately kept outside the `config/errors/` directory so it's never accidentally picked up as part of the canonical registry (see [Error Registry](Error-Registry)).
+`api/config/errors.discovered.json` — an auto-managed scratch file, deliberately kept outside the `config/errors/` directory so it's never accidentally picked up as part of the canonical registry (see [Error Registry](Error-Registry)). You're not expected to maintain it by hand — but unlike a purely internal implementation detail, a hand-edit to an existing entry's `httpStatus`/`exposeDetail` here *is* read back on the very next matching request (see "Editing an entry directly" below) — it's just not the sanctioned way to permanently classify a code (that's `frogs errors freeze`, below).
 
 ## When it's written
 
@@ -23,6 +23,10 @@ Only in `debugMode`. The first time (and every subsequent time) a source or veri
 A repeated occurrence of the same code updates `occurrences`/`lastSeen` **in place** rather than duplicating the entry — the file doubles as a lightweight "which unclassified errors are actually happening, and how often" report, not just a list.
 
 **In practice, since this project's error classification uses a small, fixed vocabulary of codes** (not a dynamic per-exception-type string), "discovered" here almost always means you (or an example project) deleted or never defined one of the standard codes in your own `config/errors/`, not that a genuinely novel failure type occurred.
+
+## Editing an entry directly
+
+This is the design's real 3-tier lookup, and all three tiers are live: the canonical `config/errors/` registry wins if it classifies the code at all; otherwise this file's matching entry (if one exists) supplies `httpStatus`/`exposeDetail`; otherwise `unexpected.error`. So changing an existing entry's `httpStatus` from `500` to, say, `404` here takes effect on the *very next* request that classifies to that code — no restart, no `errors freeze` needed. This is a real, working shortcut for "I want a specific status right now, before I've decided the code's permanent home in `config/errors/`" — just know it's provisional: `frogs errors freeze` (below) is what actually promotes it into the canonical registry; until then, deleting or resetting this file loses the edit.
 
 ## The startup nudge
 

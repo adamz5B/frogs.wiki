@@ -50,6 +50,7 @@ Run `frogs help` any time for the current command list and project status.
 - [HTTP Source Files](HTTP-Source-Files)
 - [connections.json](Connections-Json)
 - [server.json](Server-Json)
+- [Request Validation](Request-Validation) — `features.requestValidation`
 - [Error Registry](Error-Registry) (`config/errors/`)
 - [services.json](Services-Json)
 - [Security Files](Security-Files) (`schemes.json` + verifiers)
@@ -62,6 +63,10 @@ Run `frogs help` any time for the current command list and project status.
 - [\_backups/](Backups)
 - [Orphaned (\_-prefixed) Files](Orphaned-Files)
 - [The Discovered-Errors File](Discovered-Errors-File)
+
+## Contributing
+
+Contributions are welcome — see [CONTRIBUTING.md](https://github.com/adamz5B/frogs/blob/main/CONTRIBUTING.md) for the build/test/clippy/fmt checks a PR is expected to pass and this codebase's style conventions. Community interactions are covered by the [Code of Conduct](https://github.com/adamz5B/frogs/blob/main/CODE_OF_CONDUCT.md); report security vulnerabilities privately per [SECURITY.md](https://github.com/adamz5B/frogs/blob/main/SECURITY.md) rather than opening a public issue.
 
 ## License
 

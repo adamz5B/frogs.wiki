@@ -107,7 +107,7 @@ Alongside it, `endpoint.get.reference.json` (never edit this one — it's regene
 }
 ```
 
-(For Postgres: `"driver": "postgres"`, plus `host`/`port`/`database`/`user`/`passwordEnv` — see the root [`llms.txt`](https://github.com/adamz5B/frogs/blob/main/llms.txt) for the full field reference. Never put a real password directly in this file — `passwordEnv` names an environment variable instead.)
+(For Postgres: `"driver": "postgres"`; for MySQL/MariaDB: `"driver": "mysql"`; for Microsoft SQL Server: `"driver": "mssql"`; for Oracle: `"driver": "oracle"` — the first three take `host`/`port`/`database`/`user`/`passwordEnv`, just with different defaults; Oracle takes `host`/`port`/`serviceName`/`user`/`passwordEnv` instead, with `serviceName`/`user` both required (no safe default exists for either) — see [connections.json](Connections-Json). See the root [`llms.txt`](https://github.com/adamz5B/frogs/blob/main/llms.txt) for the full field reference. Never put a real password directly in this file — `passwordEnv` names an environment variable instead.)
 
 ### Step 2 — write the SQL script
 
@@ -117,7 +117,7 @@ Create `api/datasources/sql/library_db/get_book.sql` (the folder name matches th
 SELECT id, title, author, published_year FROM books WHERE id = :id LIMIT 1;
 ```
 
-`:id` is a named placeholder — frogs translates it to whatever your driver's real placeholder syntax is ($1 for Postgres, ? for SQLite).
+`:id` is a named placeholder — frogs translates it to whatever your driver's real placeholder syntax is ($1 for Postgres, @P1 for Microsoft SQL Server, :1 for Oracle, ? for SQLite and MySQL/MariaDB).
 
 ### Step 3 — declare the source in the stub
 
@@ -162,7 +162,7 @@ Replace every `null` with a dot-path into the source you just named:
 
 A plain string is enough when the source's column already comes back as the right type. `publishedYear` uses the object form here because the SQL column is `published_year` (snake_case) but the response field is `publishedYear` — `from` handles the rename; `format` is optional and only needed when you want type coercion frogs wouldn't otherwise apply.
 
-At this point `_generated`/`_todo` can be deleted — they're just a note-to-self, not read by the server.
+**Delete `_generated`/`_todo` now, not later.** Unlike other generator bookkeeping, `_generated: true` isn't just a note-to-self — while it's still `true`, the server refuses to serve this endpoint at all: every request gets a `501` with `_todo`'s own text as the error detail, before your new `sources`/`response` mapping ever runs. Delete both fields (or just set `_generated` to `false`) once you're done filling the file in — see [Endpoint Mapping Files](Endpoint-Mapping-Files)'s "The `_generated: true` gate" for the exact behavior.
 
 ### Step 5 — check it, then run it
 
@@ -200,5 +200,5 @@ Same `sql`/`http` shape as an ordinary source, checked with a `validIf` equality
 
 - **If a file's name ends in `.reference.json`, you never edit it.** It's regenerated on every `frogs generate` run and tells you what's *possible* — the plain `.json` file next to it is where you write what's *real*.
 - **A hand-edited stub is never overwritten**, even after `openapi.yaml` changes — only its `.reference.json` sibling updates. If a response field looks stale after a spec change, diff against the reference file, then hand-edit the stub yourself.
-- **`sources.<name>.<field>` only works in `response`, never inside another source's own `parameters`.** One source can't read another source's output as an input — see the root `llms.txt`'s Gotchas section.
+- **A source's own `parameters` can chain off another source's already-resolved output** via `"from": "sources.<name>.<field>"` — dependency order is figured out automatically, and a cycle fails clearly at request time rather than hanging. See [Endpoint Mapping Files](Endpoint-Mapping-Files) for the full behavior.
 - Nothing under `datasources/sql/` or `datasources/http/` is ever auto-created — those are entirely yours to write.

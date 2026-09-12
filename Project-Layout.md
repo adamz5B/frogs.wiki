@@ -11,7 +11,7 @@ src/
 ├── http/         # outbound HTTP source execution
 ├── openapi/      # openapi.yaml parsing + the recursive schema walk generate builds stubs from
 ├── security/     # schemes/verifiers config, validIf parsing, verifier execution, TTL caching
-├── sql/          # the SqlDriver trait + postgres/sqlite adapters
+├── sql/          # the SqlDriver trait + postgres/mysql/mssql/oracle/sqlite adapters
 ├── testing/      # *.test.json schema, mock substitution, $any/$type matching, memory/sequencing
 ├── webserve/     # webserve.json schema + static file serving (safe paths, MIME, caching)
 ├── server/       # the axum process skeleton (/healthz, /readyz, /metrics, rate limiting, TLS, PID file)
