@@ -38,7 +38,7 @@ Run `frogs help` any time for the current command list and project status.
 - **[Building](Building)** — compiling with specific SQL drivers, and building a standalone (no-`VCRUNTIME140.dll`) binary.
 - **[Project Layout](Project-Layout)** — the source tree, module by module.
 - **[Roadmap Status](Roadmap-Status)** — phase-by-phase build status against the original design.
-- **[Testing](Testing)** — how this project verifies its own features, and how `frogs test` lets a project built *with* frogs do the same.
+- **[Testing](Testing)** — how this project verifies its own features, and how `frogs test`'s mock server lets a project built *with* frogs do the same.
 
 ### Building a project with frogs
 

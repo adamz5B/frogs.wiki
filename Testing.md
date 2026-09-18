@@ -4,4 +4,4 @@ Every feature in [Features](Features) was verified by actually running the built
 
 For a fake upstream HTTP dependency in a test, an in-memory-SQLite-backed `frogs run` instance with a literal `SELECT <value> AS <field>` script (no table, no seeding) works well as a zero-setup stand-in; see `src/sql/sqlite.rs`'s tests for the same idea as an actual unit test.
 
-The mock-substitution testing framework (`frogs test`) is frogs' own equivalent for a *project built with frogs* — it exists precisely so a project's author doesn't need real infrastructure running to test their endpoints either.
+`frogs test` (see [Test Files](Test-Files)) is frogs' own equivalent for a *project built with frogs* — it exists precisely so a project's author doesn't need real infrastructure running to test their endpoints either. It boots a real mock HTTP server from `*.test.json` case files rather than running an in-process batch: nothing a project's own sources point at (a database, an upstream API, a security verifier) is ever contacted while it's serving, which makes it usable both as a CI assertion gate and as a stand-in backend an external client can develop against.
